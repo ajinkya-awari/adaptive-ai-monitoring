@@ -19,7 +19,7 @@ As reinforcement learning agents are increasingly deployed in consequential sett
 the ability to detect unexpected behavioral changes during training becomes critical.
 This project implements and evaluates two complementary monitoring mechanisms:
 (1) a **Conscious Hardware Loop**  a classical PID controller that adaptively regulates
-computational load during AI training workloads — and (2) a **Shadow Behavior
+computational load during AI training workloads  and (2) a **Shadow Behavior
 Detector**  a statistical monitoring system that tracks policy entropy, reward
 exploitation signals, and distributional drift in a training RL agent.
 
