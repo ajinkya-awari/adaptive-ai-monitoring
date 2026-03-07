@@ -18,9 +18,9 @@ anomaly detectors grounded in published AI safety theory.
 As reinforcement learning agents are increasingly deployed in consequential settings,
 the ability to detect unexpected behavioral changes during training becomes critical.
 This project implements and evaluates two complementary monitoring mechanisms:
-(1) a **Conscious Hardware Loop** — a classical PID controller that adaptively regulates
+(1) a **Conscious Hardware Loop**  a classical PID controller that adaptively regulates
 computational load during AI training workloads — and (2) a **Shadow Behavior
-Detector** — a statistical monitoring system that tracks policy entropy, reward
+Detector**  a statistical monitoring system that tracks policy entropy, reward
 exploitation signals, and distributional drift in a training RL agent.
 
 The system is validated by deliberately injecting two types of safety-relevant anomalies
@@ -181,7 +181,7 @@ Two anomalies are injected at predetermined timesteps to validate the detector:
 | Mean load (%) | 96.84 | 57.73 | **−40.4%** |
 | Load std deviation | 7.94 | 3.07 | **−61.3%** |
 
-The PID controller reduces peak temperature primarily through variance reduction —
+The PID controller reduces peak temperature primarily through variance reduction 
 the static system drifts toward CPU saturation under positive-biased workload
 disturbances, while the adaptive system maintains stable utilization near the 60%
 target.
@@ -236,7 +236,7 @@ python monitoring_dashboard.py    # ~5 seconds
 The core monitoring concepts connect directly to active research areas in AI safety:
 
 **Reward hacking** (Section 2.1 of [1]) is one of the most practically important
-failure modes — agents that exploit flaws in reward function specification rather
+failure modes  agents that exploit flaws in reward function specification rather
 than solving the intended task. The per-episode reward statistical monitor
 implements a lightweight detector requiring no modification to the underlying RL algorithm.
 
@@ -248,15 +248,6 @@ for detecting when an agent is operating outside its reliable regime.
 **Policy entropy monitoring** connects to the safe exploration problem [1, 4]:
 sudden entropy spikes during training may indicate the agent has transitioned to
 a qualitatively different exploration strategy.
-
----
-
-## Prior Work
-
-This project extends the author's prior published work on machine learning for
-agricultural applications (Awari, 2023, IJARSCT Vol. 3) into the domain of AI
-safety monitoring. The anomaly detection principles from that work translate
-naturally to detecting emergent anomalies in an RL agent's policy during training.
 
 ---
 
